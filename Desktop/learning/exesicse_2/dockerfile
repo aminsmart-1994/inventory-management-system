@@ -1,0 +1,25 @@
+FROM python:3.9-slim
+
+WORKDIR /app
+
+# نصب dependencies سیستم
+RUN apt-get update && apt-get install -y \
+    gcc \
+    && rm -rf /var/lib/apt/lists/*
+
+# نصب Python dependencies
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# کپی کردن کد برنامه
+COPY . .
+
+# ایجاد کاربر غیر-root
+RUN useradd --create-home --shell /bin/bash app
+USER app
+
+# پورت اکسپوز
+EXPOSE 8000
+
+# اجرای برنامه
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8001"]

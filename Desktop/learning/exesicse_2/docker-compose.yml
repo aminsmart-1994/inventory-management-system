@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  web:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=sqlite:///./inventory.db
+      - ENVIRONMENT=production
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
+
+  # برای پایگاه‌داده‌های دیگر می‌توانید سرویس اضافه کنید
+  # postgres:
+  #   image: postgres:13
+  #   environment:
+  #     POSTGRES_DB: inventory
+  #     POSTGRES_USER: user
+  #     POSTGRES_PASSWORD: password
